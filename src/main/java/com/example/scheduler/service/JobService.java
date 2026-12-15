@@ -16,6 +16,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -46,11 +48,12 @@ public class JobService {
             if (request.cronExpression() == null || request.cronExpression().isBlank()) {
                 throw new IllegalArgumentException("cronExpression is required for CRON jobs");
             }
-            Instant next = CronExpression.parse(request.cronExpression()).next(Instant.now());
-            if (next == null) {
+            ZonedDateTime nextZ = CronExpression.parse(request.cronExpression())
+                    .next(ZonedDateTime.now(ZoneOffset.UTC));
+            if (nextZ == null) {
                 throw new IllegalArgumentException("cronExpression never fires");
             }
-            job.setRunAt(next);
+            job.setRunAt(nextZ.toInstant());
         } else if (type == ScheduleType.DELAYED) {
             if (request.runAt() == null) {
                 throw new IllegalArgumentException("runAt is required for DELAYED jobs");
