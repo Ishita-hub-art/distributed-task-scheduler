@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/Ishita-hub-art/distributed-task-scheduler/actions/workflows/ci.yml/badge.svg)
 ![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.5-brightgreen)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.5-brightgreen) 
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 A production-style distributed task scheduler built with **Java 17**, **Spring Boot**, **PostgreSQL**, and **Redis**. The API and workers run as separate processes from the same container image, so the system can scale horizontally.
