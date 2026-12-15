@@ -16,6 +16,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
 import java.util.UUID;
 
 @Service
@@ -65,9 +67,12 @@ public class WorkerExecutionService {
             executionRepository.save(execution);
 
             if (job.getScheduleType() == ScheduleType.CRON) {
-                Instant next = CronExpression.parse(job.getCronExpression()).next(Instant.now());
+                ZonedDateTime nextZ = CronExpression.parse(job.getCronExpression())
+                        .next(ZonedDateTime.now(ZoneOffset.UTC));
+                Instant next = nextZ == null ? null : nextZ.toInstant();
                 job.setRunAt(next == null ? Instant.now().plusSeconds(3600) : next);
                 job.setStatus(JobStatus.PENDING);
+                job.setAttempts(0);
             } else {
                 job.setStatus(JobStatus.COMPLETED);
             }
