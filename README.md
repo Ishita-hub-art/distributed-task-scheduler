@@ -1,6 +1,6 @@
 # Distributed Task Scheduler
 
-![CI](https://github.com/YOUR_USERNAME/distributed-task-scheduler/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Ishita-hub-art/distributed-task-scheduler/actions/workflows/ci.yml/badge.svg)
 ![Java](https://img.shields.io/badge/Java-17-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.5-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-blue)
@@ -165,14 +165,6 @@ curl http://localhost:8080/actuator/health
 
 You should see `{"status":"UP"}`. Submit an immediate job and watch the worker logs for `Executing job` and `completed`.
 
-## Demo That Impresses Interviewers
-
-1. Submit a cron job that runs every minute.
-2. Scale workers to two replicas.
-3. Kill one worker while a job is running.
-4. Show the lease expiring and another worker retrying the job.
-5. Show the execution history proving exactly where the retry happened.
-
 ## Project Structure
 
 ```
@@ -209,19 +201,5 @@ src/main/java/com/example/scheduler
 5. Duplicate the service, set `APP_ROLE=worker` and a unique `WORKER_ID`.
 6. Generate a public domain for the API service only.
 
-## Publish to GitHub
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: distributed task scheduler"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/distributed-task-scheduler.git
-git push -u origin main
-```
 
-Replace `YOUR_USERNAME` in the remote URL and in the CI badge at the top of this file.
-
-## Notes
-
-The demo handler sleeps for three seconds and fails when the payload contains `FAIL`. Replace `runHandler` with real task types, or route payloads to registered handlers by name. For production, add per-job idempotency keys, a dead-letter queue, and Prometheus metrics.
