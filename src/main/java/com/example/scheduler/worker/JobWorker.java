@@ -4,7 +4,7 @@ import com.example.scheduler.scheduler.JobDispatcher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -14,7 +14,7 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @Component
-@ConditionalOnProperty(name = "app.role", havingValue = "worker")
+@ConditionalOnExpression("'${app.role:api}' == 'worker' or '${app.role:api}' == 'all'")
 public class JobWorker {
 
     private static final Logger log = LoggerFactory.getLogger(JobWorker.class);
