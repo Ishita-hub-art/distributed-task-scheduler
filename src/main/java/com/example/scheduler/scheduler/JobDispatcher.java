@@ -5,7 +5,7 @@ import com.example.scheduler.domain.JobStatus;
 import com.example.scheduler.repository.JobRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -15,7 +15,7 @@ import java.time.Instant;
 import java.util.List;
 
 @Component
-@ConditionalOnProperty(name = "app.role", havingValue = "api", matchIfMissing = true)
+@ConditionalOnExpression("'${app.role:api}' == 'api' or '${app.role:api}' == 'all'")
 public class JobDispatcher {
 
     public static final String READY_QUEUE = "scheduler:ready";
