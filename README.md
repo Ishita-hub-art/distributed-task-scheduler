@@ -107,39 +107,10 @@ curl http://localhost:8080/api/jobs/<job-id>/executions
 | `REDIS_PORT` | `6379` | Redis port |
 | `PORT` | `8080` | API port |
 
-## Deploy
 
-### Railway
 
-1. Create a PostgreSQL service and a Redis service.
-2. Deploy this repo as a service using the Dockerfile. Set `APP_ROLE=api` and inject `DB_URL`, `DB_USER`, `DB_PASSWORD`, `REDIS_HOST`, `REDIS_PORT`.
-3. Duplicate the service, set `APP_ROLE=worker`, and set a unique `WORKER_ID` per replica.
-4. Scale workers independently.
 
-### Render
-
-1. Create a Web Service from the repo (Docker environment).
-2. Add a managed PostgreSQL and Redis instance.
-3. Set the same environment variables.
-4. Create a second service for workers with `APP_ROLE=worker`.
-
-### Fly.io
-
-```bash
-fly launch
-fly postgres create
-fly redis create
-fly secrets set APP_ROLE=api DB_URL=... REDIS_HOST=...
-fly deploy
-```
-
-Deploy workers as a separate app or process group with `APP_ROLE=worker`.
-
-## Load Test
-
-```bash
-chmod +x scripts/load-test.sh
-COUNT=500 ./scripts/load-test.sh
+00 ./scripts/load-test.sh
 ```
 
 Then inspect queue behavior and worker logs:
@@ -177,29 +148,9 @@ src/main/java/com/example/scheduler
 └── worker/       Worker loop and job execution
 ```
 
-## Deploy on Render
 
-1. Push the repo to GitHub first.
-2. Create a **PostgreSQL** instance on Render and copy its internal connection URL.
-3. Create a **Key Value (Redis)** instance and copy its internal host and port.
-4. Create a **Web Service** from your GitHub repo, choose Docker, and set:
-   - `APP_ROLE=api`
-   - `DB_URL`, `DB_USER`, `DB_PASSWORD` from PostgreSQL
-   - `REDIS_HOST`, `REDIS_PORT` from Key Value
-5. Create a second **Web Service** from the same repo for the worker:
-   - `APP_ROLE=worker`
-   - `WORKER_ID=worker-1`
-   - Same database and Redis variables
-6. Set the API health check path to `/actuator/health`.
 
-## Deploy on Railway
 
-1. Push the repo to GitHub first.
-2. Create a new project and add **PostgreSQL** and **Redis**.
-3. Deploy the repo as a service from GitHub. Railway detects the Dockerfile.
-4. Add `APP_ROLE=api` and reference the database/Redis variables.
-5. Duplicate the service, set `APP_ROLE=worker` and a unique `WORKER_ID`.
-6. Generate a public domain for the API service only.
 
 
 
